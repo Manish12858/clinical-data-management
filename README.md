@@ -1,94 +1,48 @@
 # Clinical Data Management System
 
-A Spring Boot application for managing patient clinical records and visualizing health data through graphical reports. The application demonstrates CRUD operations, RESTful APIs, Spring Data JPA, Hibernate, and MySQL integration.
-
----
+A Spring Boot REST API for storing patient clinical records and analysing health data. It keeps every reading (for example blood pressure, heart rate, height and weight), returns the latest value of each metric per patient, returns the full history of a metric for trend charts, and calculates BMI automatically.
 
 ## Features
-
-- Patient Registration
-- Clinical Data Management
-- Add, Update, Delete, and View Patient Records
-- Graphical Representation of Clinical Data
-- Health Data Analysis
-- Spring Data JPA & Hibernate Integration
-- MySQL Database
-
----
+- Register patients and store their clinical readings
+- **Analyze endpoint**: latest reading for each metric per patient
+- **Trend data**: full history of one metric (e.g. heart rate) for charting in a front end
+- **BMI calculation** from height and weight readings
+- Relational data model (Patient one-to-many ClinicalData) with Spring Data JPA and Hibernate
+- MySQL database persistence
 
 ## Tech Stack
+Java, Spring Boot, Spring MVC, Spring Data JPA, Hibernate, MySQL, Maven
 
-- Java
-- Spring Boot
-- Spring MVC
-- Spring Data JPA
-- Hibernate
-- MySQL
-- Maven
-- JFreeChart (or the charting library used)
-
----
+## API Endpoints
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/patients` | List all patients |
+| GET | `/api/patient/{id}` | Get one patient with clinical data |
+| POST | `/api/patients` | Create a patient |
+| GET | `/api/patients/analyze/{id}` | Latest reading per metric, with BMI |
+| POST | `/api/clinicals` | Add a clinical reading |
+| GET | `/api/clinicals/{patientId}/{componentName}` | History of one metric for a patient |
 
 ## Project Structure
-
 ```
-src
-├── controllers
-├── entities
-├── repositories
-├── services
-├── utilities
-└── resources
+src/main/java/com/manish/clinicalsapi
+- controllers  (PatientController, ClinicalDataController)
+- model        (Patient, ClinicalData)
+- dtos         (ClinicalDataRequest)
+- repos        (Spring Data JPA repositories)
+- util         (BMICalculator)
 ```
 
----
-
-## Application Workflow
-
-1. Register a patient.
-2. Store clinical information.
-3. Update patient records.
-4. Retrieve patient details.
-5. Generate graphical reports from stored clinical data.
-
----
-
-## Key Features
-
-- Patient Management
-- Clinical Record Management
-- Data Visualization
-- RESTful APIs
-- Database Persistence
-- Service Layer Architecture
-
----
-
-## Concepts Demonstrated
-
-- Spring Boot
-- Spring MVC
-- Spring Data JPA
-- Hibernate
-- CRUD Operations
-- REST APIs
-- Layered Architecture
-- Data Visualization
-- MySQL Integration
-
----
+## How to run
+1. Create a MySQL database and set its URL, username and password in `src/main/resources/application.properties`.
+2. Run `./mvnw spring-boot:run`
+3. Call the API at `http://localhost:8080/api/patients`
 
 ## Future Improvements
+- Update and delete endpoints
+- Spring Security and JWT
+- Interactive dashboard with charts
+- Swagger/OpenAPI documentation
+- Docker and unit/integration tests
 
-- Spring Security & JWT
-- Dashboard with interactive charts
-- PDF Report Generation
-- Swagger/OpenAPI Documentation
-- Docker
-- Unit & Integration Testing
-
----
-
-## Author
-
-Manish Kumar
+Author: Manish Kumar
